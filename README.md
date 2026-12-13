@@ -42,7 +42,7 @@
 | `whitelist` | list | `[]` | 全局白名单用户 ID：不警告不踢、排行显示 ⭐ |
 | `report_top_n` | int | `10` | 排行榜最多显示人数 |
 | `max_warns_per_round` | int | `0` | 每轮警告人数上限，**0 = 不限制**（预警区所有人都会被 @）；正数可在超大群限流防刷屏 |
-| `max_kick_evals_per_round` | int | `0` | 每轮踢人评估人数上限，**0 = 不限制**；正数可控制 LLM 调用量 |
+| `max_kick_evals_per_round` | int | `5` | 每轮踢人评估人数上限，默认 5 防 LLM 调用量失控；**0 = 不限制** |
 | `warn_template` | text | 内置文案 | 预警 @ 警告文案模板，支持占位符与多行（见下方「自定义预警模板」） |
 
 ### 📝 自定义预警模板

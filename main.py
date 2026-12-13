@@ -75,7 +75,7 @@ KICK_RECHECK_INTERVAL = DAY_SECONDS         # 同一成员两次踢人评估的�
 INIT_GRACE_SECONDS = DAY_SECONDS            # 初始化保护期：纳管后 24h 内不踢人
 KICK_MAX_FAILS = 3                          # 连续踢出失败次数上限，超过则停止跟踪该成员
 # 每轮警告/评估人数上限已改为 WebUI 可配置项：
-#   max_warns_per_round / max_kick_evals_per_round（0 = 不限制，即预警区/达阈值的所有人）
+#   max_warns_per_round（0 = 不限制）/ max_kick_evals_per_round（默认 5，0 = 不限制）
 
 
 class PluginCronManager:
@@ -439,7 +439,7 @@ class LurkerWatcherPlugin(Star):
             return
 
         evaluated = 0
-        # max_kick_evals_per_round=0 表示不限量，默认所有达阈值成员都会进入评估
+        # max_kick_evals_per_round 默认 5 限流防 LLM 调用量失控；设 0 表示不限量
         max_evals = int(self.cfg.get_group("max_kick_evals_per_round", gid))
         for days, uid, rec in sorted(kick_candidates, key=lambda x: x[0], reverse=True):
             if max_evals > 0 and evaluated >= max_evals:

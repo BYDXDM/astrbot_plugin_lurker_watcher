@@ -32,7 +32,7 @@ DEFAULTS = {
     "whitelist": [],            # 全局白名单用户 ID
     "report_top_n": 10,         # 排行榜显示人数
     "max_warns_per_round": 0,       # 每轮警告人数上限（0 = 不限制）
-    "max_kick_evals_per_round": 0,  # 每轮踢人评估人数上限（0 = 不限制）
+    "max_kick_evals_per_round": 5,  # 每轮踢人评估人数上限（默认 5，防 LLM 调用量失控；0 = 不限制）
     "warn_template": DEFAULT_WARN_TEMPLATE,  # 预警文案模板（可含占位符）
 }
 
